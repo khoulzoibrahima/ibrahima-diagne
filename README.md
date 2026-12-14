@@ -1,5 +1,16 @@
 # Ibrahima Diagne
 
+Site statique des archives audio d'Ibrahima Diagne.
+
+## Récupération Telegram
+
+Un serveur MCP local de récupération et de synchronisation des archives Telegram
+est isolé dans `tools/telegram-mcp`. Ses identifiants, sa session, son état et les
+fichiers téléchargés restent locaux et ne sont jamais déployés avec le site.
+
+Les instructions complètes seront disponibles dans ce dossier après
+l'installation du MCP.
+
 Site statique pour les archives musicales d'Ibrahima Diagne.
 
 ## Déploiement

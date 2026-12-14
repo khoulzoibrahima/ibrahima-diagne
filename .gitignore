@@ -1,2 +1,11 @@
 .superpowers/
 .DS_Store
+
+# Telegram recovery MCP: credentials, sessions, state, and downloaded media.
+tools/telegram-mcp/.env.local
+tools/telegram-mcp/*.session
+tools/telegram-mcp/*.session-journal
+tools/telegram-mcp/.state/
+tools/telegram-mcp/recovered-audio/
+tools/telegram-mcp/node_modules/
+*.part
