@@ -9,10 +9,17 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "auth": "node auth.mjs",
+    "groups": "node groups.mjs",
+    "scan": "node scan.mjs",
+    "download": "node download.mjs",
+    "upload:r2": "node upload-r2.mjs",
+    "catalog:r2": "node sync-catalog-r2.mjs",
     "start": "node server.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1190.0",
     "@modelcontextprotocol/sdk": "^1.0.0",
+    "big-integer": "^1.6.52",
     "dotenv": "^16.4.0",
     "telegram": "^2.26.0",
     "zod": "^3.23.0"

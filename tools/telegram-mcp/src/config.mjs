@@ -37,7 +37,17 @@ export function loadConfig(env = process.env, cwd = process.cwd()) {
     statePath: resolveConfiguredPath(
       env.TELEGRAM_STATE_PATH,
       path.resolve(cwd, ".state/downloaded.json")
-    )
+    ),
+    r2: {
+      accountId: String(env.R2_ACCOUNT_ID || "").trim(),
+      accessKeyId: String(env.R2_ACCESS_KEY_ID || "").trim(),
+      secretAccessKey: String(env.R2_SECRET_ACCESS_KEY || "").trim(),
+      bucket: String(env.R2_BUCKET || "").trim(),
+      publicBaseUrl: String(env.R2_PUBLIC_BASE_URL || "")
+        .trim()
+        .replace(/^[*\s]+/, "")
+        .replace(/\/$/, "")
+    }
   };
 }
 

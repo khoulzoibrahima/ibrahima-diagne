@@ -1,5 +1,5 @@
 {
-  "s3BaseUrl": "https://ibrahima-diagne-bucket.s3.us-east-1.amazonaws.com",
+  "s3BaseUrl": "https://pub-755e077849e24088a98072a7e502c4f0.r2.dev",
   "albums": [
     {
       "id": "ibrahima-diagne-1999",
@@ -13,7 +13,7 @@
           "title": "Sant Serigne Saliou 99",
           "date": "1999-01-01",
           "duration": "",
-          "audio": "ibrahima-diagne-1999/Sant+Serigne+Saliou99.mp3",
+          "audio": "ibrahima-diagne-1999/Sant%20Serigne%20Saliou99.mp3",
           "price": "",
           "lyrics": [
             "Paroles en cours de transcription."
@@ -29,11 +29,22 @@
       "description": "Archives audio de l'année 2000.",
       "tracks": [
         {
+          "id": "2000-bismil-illahi-rakhmani-rahimi",
+          "title": "Bismil illahi rakhmani rahimi",
+          "date": "2000-01-01",
+          "duration": "",
+          "price": "",
+          "lyrics": [
+            "Paroles en cours de transcription."
+          ],
+          "audio": "ibrahima-diagne-2000/01-Bismil%20illahi%20rakhmani%20rahimi.mp3"
+        },
+        {
           "id": "alhamdoulilahi-sant-dano-war",
           "title": "Alhamdoulilahi sant dano war",
           "date": "2000-01-01",
           "duration": "",
-          "audio": "ibrahima-diagne-2000/02-Alhamdoulilahi+sant+dano+war.mp3",
+          "audio": "ibrahima-diagne-2000/02-Alhamdoulilahi%20sant%20dano%20war.mp3",
           "price": "",
           "lyrics": [
             "1) Alhamdu Lilaahi santa danoo war, Ki jaam di xam raw réreko sanku, Doynanu deukëndoo faw fa Mahwa.",
@@ -55,7 +66,7 @@
           "title": "Wakh dji dimbali gni rérone",
           "date": "2000-01-01",
           "duration": "",
-          "audio": "ibrahima-diagne-2000/03-Wakh+dji+dimbali+gni+re%CC%81rone.mp3",
+          "audio": "ibrahima-diagne-2000/03-Wakh%20dji%20dimbali%20gni%20r%C3%A9rone.mp3",
           "price": "",
           "lyrics": [
             "Paroles en cours de transcription."
@@ -66,7 +77,7 @@
           "title": "Serigne Saliou doyna si am am",
           "date": "2000-01-01",
           "duration": "",
-          "audio": "ibrahima-diagne-2000/04-Serigne+Saliou+doyna+si+am+am.mp3",
+          "audio": "ibrahima-diagne-2000/04-Serigne%20Saliou%20doyna%20si%20am%20am.mp3",
           "price": "",
           "lyrics": [
             "Paroles en cours de transcription."
@@ -81,6 +92,17 @@
       "date": "2001-01-01",
       "description": "Archives audio de l'année 2001.",
       "tracks": [
+        {
+          "id": "2001-yeene-guayi-kharnou-bi",
+          "title": "Yééne guayi kharnou bi",
+          "date": "2001-01-01",
+          "duration": "",
+          "price": "",
+          "lyrics": [
+            "Paroles en cours de transcription."
+          ],
+          "audio": "ibrahima-diagne-2001/02-Y%C3%A9%C3%A9ne%20guayi%20kharnou%20bi.mp3"
+        },
         {
           "id": "2001-kula-top-raw-serigne-saliou",
           "title": "Kula top raw Serigne Saliou",
@@ -265,17 +287,6 @@
       "description": "Archives audio de l'année 2003.",
       "tracks": [
         {
-          "id": "2003-borom-daarou-rakhman",
-          "title": "Borom Daarou Rakhman",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/01-Borom%20Daarou%20Rakhman.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
           "id": "2003-kima-way-yay-ki",
           "title": "kima way yay ki",
           "date": "2003-01-01",
@@ -287,33 +298,11 @@
           ]
         },
         {
-          "id": "2003-akhikhatou-rassoulillah",
-          "title": "Akhikhatou Rassoulillah",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/02-Akhikhatou%20Rassoulillah.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
           "id": "2003-nouyo-bi-moy-dieureudieuf",
           "title": "Nouyo bi moy dieureudieuf",
           "date": "2003-01-01",
           "duration": "",
           "audio": "ibrahima-diagne-2003/02-Nouyo%20bi%20moy%20dieureudieuf.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-bu-kene-woute",
-          "title": "Bu kéne wouté",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/03-Bu%20k%C3%A9ne%20wout%C3%A9.mp3",
           "price": "",
           "lyrics": [
             "Paroles en cours de transcription."
@@ -342,44 +331,11 @@
           ]
         },
         {
-          "id": "2003-sunu-sangue-ba-gni-ni",
-          "title": "Sunu Sangue ba gni ni",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/04-Sunu%20Sangue%20ba%20gni%20ni.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
           "id": "2003-kilouneme-mattay-kilene-diale",
           "title": "kilounéme mattay kiléne dialé",
           "date": "2003-01-01",
           "duration": "",
           "audio": "ibrahima-diagne-2003/05-kiloun%C3%A9me%20mattay%20kil%C3%A9ne%20dial%C3%A9.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-serigne-saliu-yaa-guene",
-          "title": "Serigne SALIU yaa guene",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/05-Serigne%20SALIU%20yaa%20guene.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-borom-jaam-gni",
-          "title": "Borom Jaam gni",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/06-Borom%20Jaam%20gni.mp3",
           "price": "",
           "lyrics": [
             "Paroles en cours de transcription."
@@ -408,28 +364,6 @@
           ]
         },
         {
-          "id": "2003-yaajara-way",
-          "title": "Yaajara way",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/07-Yaajara%20way.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-cheikh-bethio-ngue",
-          "title": "Cheikh Béthio ngué",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/08-Cheikh%20B%C3%A9thio%20ngu%C3%A9.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
           "id": "2003-mane-zanna",
           "title": "Mane zanna",
           "date": "2003-01-01",
@@ -452,28 +386,6 @@
           ]
         },
         {
-          "id": "2003-cheikh-bethio-bambi-yaye-fath-sunu-aajo",
-          "title": "Cheikh Béthio Bambi yaye fath sunu aajo",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/09-Cheikh%20B%C3%A9thio%20Bambi%20yaye%20fath%20sunu%20aajo.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-allahou",
-          "title": "Allahou",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/10-Allahou.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
           "id": "2003-mouqaddamaate",
           "title": "Mouqaddamaate",
           "date": "2003-01-01",
@@ -490,61 +402,6 @@
           "date": "2003-01-01",
           "duration": "",
           "audio": "ibrahima-diagne-2003/11-Mouqaddamaate%20suite.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-sangoup-sang-yaa-nge",
-          "title": "Sangoup sang yaa ngé",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/11-Sangoup%20sang%20yaa%20ng%C3%A9.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-thiant-la-yalla-wakh",
-          "title": "Thiant la Yalla wakh",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/12-Thiant%20la%20Yalla%20wakh.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-serigne-saliu-amoul-morom",
-          "title": "Serigne SALIU amoul morom",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/13-Serigne%20SALIU%20amoul%20morom.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-rawnga-thioune",
-          "title": "Rawnga Thioune",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/14-Rawnga%20Thioune.mp3",
-          "price": "",
-          "lyrics": [
-            "Paroles en cours de transcription."
-          ]
-        },
-        {
-          "id": "2003-sa-yag-fi-mo-diara-niane",
-          "title": "Sa yag fi mo diara niane",
-          "date": "2003-01-01",
-          "duration": "",
-          "audio": "ibrahima-diagne-2003/15-Sa%20yag%20fi%20mo%20diara%20niane.mp3",
           "price": "",
           "lyrics": [
             "Paroles en cours de transcription."
@@ -1179,6 +1036,17 @@
           ]
         },
         {
+          "id": "2008-cheikh-saliou-sanguebi",
+          "title": "Cheikh SALIOU sanguebi",
+          "date": "2008-01-01",
+          "duration": "",
+          "price": "",
+          "lyrics": [
+            "Paroles en cours de transcription."
+          ],
+          "audio": "ibrahima-diagne-2008/08-Cheikh%20SALIOU%20sanguebi.wma"
+        },
+        {
           "id": "2008-borom-diamono",
           "title": "BOROM DIAMONO",
           "date": "2008-01-01",
@@ -1232,6 +1100,17 @@
           "lyrics": [
             "Paroles en cours de transcription."
           ]
+        },
+        {
+          "id": "2008-serigne-bi",
+          "title": "Serigne bi",
+          "date": "2008-01-01",
+          "duration": "",
+          "price": "",
+          "lyrics": [
+            "Paroles en cours de transcription."
+          ],
+          "audio": "ibrahima-diagne-2008/14-Serigne%20bi.wma"
         },
         {
           "id": "2008-sunu-yoneene-ba",
@@ -1567,6 +1446,39 @@
           "lyrics": [
             "Paroles en cours de transcription."
           ]
+        },
+        {
+          "id": "2012-moy-kijara-siiwal",
+          "title": "Moy kijara siiwal",
+          "date": "2012-01-01",
+          "duration": "",
+          "price": "",
+          "lyrics": [
+            "Paroles en cours de transcription."
+          ],
+          "audio": "ibrahima-diagne-2012/08-Moy%20kijara%20siiwal.wma"
+        },
+        {
+          "id": "2012-jazbu-wolof",
+          "title": "JAZBU WOLOF",
+          "date": "2012-01-01",
+          "duration": "",
+          "price": "",
+          "lyrics": [
+            "Paroles en cours de transcription."
+          ],
+          "audio": "ibrahima-diagne-2012/09-JAZBU%20WOLOF.wma"
+        },
+        {
+          "id": "2012-jazbul-qulub",
+          "title": "JAZBUL QULUB",
+          "date": "2012-01-01",
+          "duration": "",
+          "price": "",
+          "lyrics": [
+            "Paroles en cours de transcription."
+          ],
+          "audio": "ibrahima-diagne-2012/10-JAZBUL%20QULUB.wma"
         }
       ]
     },
