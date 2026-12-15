@@ -26,6 +26,8 @@ const els = {
   playerLyricsToggle: document.querySelector("#playerLyricsToggle"),
   playerLyricsClose: document.querySelector("#playerLyricsClose"),
   playerMode: document.querySelector("#playerMode"),
+  playerPrevious: document.querySelector("#playerPrevious"),
+  playerNext: document.querySelector("#playerNext"),
   playerToggle: document.querySelector("#playerToggle")
 };
 
@@ -124,35 +126,38 @@ function setupEvents() {
 
   els.playerLyricsToggle.addEventListener("click", () => {
     els.playerLyrics.hidden = !els.playerLyrics.hidden;
+    setLyricsButtonState(!els.playerLyrics.hidden);
   });
 
   els.playerLyricsClose.addEventListener("click", () => {
     els.playerLyrics.hidden = true;
+    setLyricsButtonState(false);
   });
+
+  els.playerPrevious.addEventListener("click", () => playAdjacentTrack(-1));
+  els.playerNext.addEventListener("click", () => playAdjacentTrack(1));
 
   els.playerMode.addEventListener("click", () => {
     state.playbackMode = state.playbackMode === "sequence" ? "repeat-one" : "sequence";
     els.audio.loop = state.playbackMode === "repeat-one";
-    els.playerMode.textContent = state.playbackMode === "repeat-one" ? "Répéter 1" : "Suite";
-    els.playerMode.setAttribute(
-      "aria-label",
-      state.playbackMode === "repeat-one"
-        ? "Mode de lecture : répéter ce morceau"
-        : "Mode de lecture : titres suivants"
-    );
+    const active = state.playbackMode === "repeat-one";
+    els.playerMode.classList.toggle("is-active", active);
+    els.playerMode.setAttribute("aria-pressed", String(active));
   });
 
   els.audio.addEventListener("play", () => {
-    els.playerToggle.textContent = "❚❚";
+    els.playerToggle.innerHTML = iconMarkup("pause");
+    els.playerToggle.setAttribute("aria-label", "Pause");
   });
 
   els.audio.addEventListener("pause", () => {
-    els.playerToggle.textContent = "▶";
+    els.playerToggle.innerHTML = iconMarkup("play");
+    els.playerToggle.setAttribute("aria-label", "Lecture");
   });
 
   els.audio.addEventListener("ended", () => {
-    els.playerToggle.textContent = "▶";
-    if (state.playbackMode === "sequence") playNextTrack();
+    els.playerToggle.innerHTML = iconMarkup("play");
+    if (state.playbackMode === "sequence") playAdjacentTrack(1);
   });
 
   els.searchInput.addEventListener("input", () => {
@@ -179,7 +184,7 @@ function renderFeaturedCard(track) {
         <h3>${escapeHtml(track.title)}</h3>
         <span>Ibrahima Diagne</span>
       </div>
-      <button class="featured-play" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">▶</button>
+      <button class="featured-play" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">${iconMarkup("play")}</button>
     </a>
   `;
 }
@@ -224,7 +229,7 @@ function renderTrackRow(track) {
         <h3>${escapeHtml(track.title)}</h3>
         <p>${escapeHtml(track.albumTitle)}</p>
       </span>
-      <button class="play-mini" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">▶</button>
+      <button class="play-mini" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">${iconMarkup("play")}</button>
     </a>
   `;
 }
@@ -272,7 +277,7 @@ function renderAlbumTrack(track, album, index) {
         <p>${escapeHtml(album.title)}</p>
       </span>
       ${hasLyrics ? `<button class="text-action" data-toggle-lyrics="${lyricsId}" type="button">Paroles</button>` : ""}
-      <button class="play-mini" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">▶</button>
+      <button class="play-mini" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">${iconMarkup("play")}</button>
       ${hasLyrics ? `<div id="${lyricsId}" class="inline-lyrics" hidden>${lyrics.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}</div>` : ""}
     </article>
   `;
@@ -313,15 +318,20 @@ function playTrack(trackId) {
   });
 }
 
-function playNextTrack() {
+function playAdjacentTrack(direction) {
   const current = state.tracks.find((track) => track.id === state.currentTrackId);
-  if (!current) return;
+  if (!current) {
+    const firstTrack = state.tracks[0];
+    if (firstTrack) playTrack(firstTrack.id);
+    return;
+  }
 
   const albumTracks = state.tracks.filter((track) => track.albumId === current.albumId);
   const currentIndex = albumTracks.findIndex((track) => track.id === current.id);
   if (currentIndex < 0 || !albumTracks.length) return;
 
-  const nextTrack = albumTracks[(currentIndex + 1) % albumTracks.length];
+  const nextIndex = (currentIndex + direction + albumTracks.length) % albumTracks.length;
+  const nextTrack = albumTracks[nextIndex];
   playTrack(nextTrack.id);
 }
 
@@ -334,6 +344,7 @@ function updatePlayerLyrics(track) {
   if (!hasLyrics) {
     els.playerLyrics.hidden = true;
     els.playerLyricsToggle.hidden = true;
+    setLyricsButtonState(false);
     els.playerLyricsTitle.textContent = "";
     els.playerLyricsContent.innerHTML = "";
     return;
@@ -345,7 +356,20 @@ function updatePlayerLyrics(track) {
     .join("");
   els.playerLyricsToggle.hidden = false;
   els.playerLyrics.hidden = false;
+  setLyricsButtonState(true);
   els.playerLyricsContent.scrollTop = 0;
+}
+
+function setLyricsButtonState(active) {
+  els.playerLyricsToggle.classList.toggle("is-active", active);
+  els.playerLyricsToggle.setAttribute("aria-pressed", String(active));
+}
+
+function iconMarkup(name) {
+  if (name === "pause") {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z"/></svg>';
 }
 
 function renderError() {

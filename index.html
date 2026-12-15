@@ -169,15 +169,29 @@
           <h3 id="playerTitle">Aucun son lancé</h3>
           <p id="playerMeta">Choisir un son dans la liste</p>
         </span>
-        <button id="playerMode" class="player-mode" type="button" aria-label="Mode de lecture : titres suivants">Suite</button>
-        <button id="playerLyricsToggle" class="player-lyrics-toggle" type="button" hidden>Paroles</button>
-        <button id="playerToggle" class="play-mini" type="button" aria-label="Lecture">▶</button>
+        <button id="playerLyricsToggle" class="player-icon-button" type="button" aria-label="Afficher les paroles" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h8"/></svg>
+        </button>
+        <div class="player-controls" aria-label="Commandes de lecture">
+          <button id="playerPrevious" class="player-icon-button" type="button" aria-label="Morceau précédent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8v16ZM5 19V5"/></svg>
+          </button>
+          <button id="playerToggle" class="player-main-button" type="button" aria-label="Lecture">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z"/></svg>
+          </button>
+          <button id="playerNext" class="player-icon-button" type="button" aria-label="Morceau suivant">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 10 8-10 8V4Zm14 1v14"/></svg>
+          </button>
+        </div>
+        <button id="playerMode" class="player-icon-button" type="button" aria-label="Répéter ce morceau" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/><path d="M12 10v4"/></svg>
+        </button>
       </div>
       <audio id="globalAudio" preload="none"></audio>
     </footer>
   </div>
 
-  <script src="scripts/app.js?v=20261215-playback-modes"></script>
+  <script src="scripts/app.js?v=20261215-player-icons"></script>
 </body>
 
 </html>

@@ -512,6 +512,26 @@ p {
   line-height: 1;
 }
 
+.play-mini svg,
+.featured-play svg,
+.player-icon-button svg,
+.player-main-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.play-mini svg,
+.featured-play svg,
+.player-main-button svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
 .media-grid,
 .event-grid {
   display: grid;
@@ -904,7 +924,7 @@ p {
 
 .player-inner {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto auto 34px;
+  grid-template-columns: 44px minmax(0, 1fr) 34px auto 34px;
   gap: 10px;
   align-items: center;
   padding: 8px;
@@ -913,20 +933,42 @@ p {
   border-radius: 12px;
 }
 
-.player-mode,
-.player-lyrics-toggle {
-  min-height: 30px;
-  padding: 0 11px;
-  color: #fff;
+.player-icon-button,
+.player-main-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  color: rgba(255, 255, 255, .62);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, .24);
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 800;
+  border: 0;
+  border-radius: 50%;
 }
 
-.player-lyrics-toggle {
-  min-width: 62px;
+.player-icon-button:hover,
+.player-icon-button.is-active {
+  color: #fff;
+  background: rgba(255, 255, 255, .13);
+}
+
+.player-icon-button.is-active {
+  color: #f0c04d;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.player-main-button {
+  color: #191c1c;
+  background: #fff;
+}
+
+.player-main-button:hover {
+  transform: scale(1.04);
 }
 
 .player-cover {
@@ -1135,21 +1177,18 @@ p {
     max-height: 44vh;
   }
 
-  .player-lyrics-toggle {
-    width: 32px;
-    overflow: hidden;
-    padding: 0;
-    color: transparent;
+  .player-inner {
+    grid-template-columns: 40px minmax(0, 1fr) 30px auto 30px;
+    gap: 6px;
   }
 
-  .player-mode {
-    min-width: 50px;
-    padding: 0 7px;
-    font-size: 10px;
+  .player-controls {
+    gap: 0;
   }
 
-  .player-lyrics-toggle::before {
-    content: "Aa";
-    color: #fff;
+  .player-icon-button,
+  .player-main-button {
+    width: 30px;
+    height: 30px;
   }
 }
