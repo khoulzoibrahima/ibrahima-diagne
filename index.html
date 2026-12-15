@@ -153,19 +153,30 @@
     </div>
 
     <footer class="bottom-player" aria-label="Lecteur audio">
+      <section id="playerLyrics" class="player-lyrics" hidden aria-label="Paroles du morceau en cours">
+        <header class="player-lyrics-header">
+          <div>
+            <p>Paroles</p>
+            <h3 id="playerLyricsTitle"></h3>
+          </div>
+          <button id="playerLyricsClose" type="button" aria-label="Fermer les paroles">×</button>
+        </header>
+        <div id="playerLyricsContent" class="player-lyrics-content"></div>
+      </section>
       <div class="player-inner">
         <span id="playerCover" class="player-cover"></span>
         <span class="player-text">
           <h3 id="playerTitle">Aucun son lancé</h3>
           <p id="playerMeta">Choisir un son dans la liste</p>
         </span>
+        <button id="playerLyricsToggle" class="player-lyrics-toggle" type="button" hidden>Paroles</button>
         <button id="playerToggle" class="play-mini" type="button" aria-label="Lecture">▶</button>
       </div>
       <audio id="globalAudio" preload="none"></audio>
     </footer>
   </div>
 
-  <script src="scripts/app.js?v=20261215-persistent-player"></script>
+  <script src="scripts/app.js?v=20261215-player-lyrics"></script>
 </body>
 
 </html>

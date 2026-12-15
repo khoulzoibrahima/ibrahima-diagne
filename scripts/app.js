@@ -19,6 +19,11 @@ const els = {
   playerCover: document.querySelector("#playerCover"),
   playerTitle: document.querySelector("#playerTitle"),
   playerMeta: document.querySelector("#playerMeta"),
+  playerLyrics: document.querySelector("#playerLyrics"),
+  playerLyricsTitle: document.querySelector("#playerLyricsTitle"),
+  playerLyricsContent: document.querySelector("#playerLyricsContent"),
+  playerLyricsToggle: document.querySelector("#playerLyricsToggle"),
+  playerLyricsClose: document.querySelector("#playerLyricsClose"),
   playerToggle: document.querySelector("#playerToggle")
 };
 
@@ -113,6 +118,14 @@ function setupEvents() {
     } else {
       els.audio.pause();
     }
+  });
+
+  els.playerLyricsToggle.addEventListener("click", () => {
+    els.playerLyrics.hidden = !els.playerLyrics.hidden;
+  });
+
+  els.playerLyricsClose.addEventListener("click", () => {
+    els.playerLyrics.hidden = true;
   });
 
   els.audio.addEventListener("play", () => {
@@ -273,6 +286,7 @@ function playTrack(trackId) {
   els.playerTitle.textContent = track.title;
   els.playerMeta.textContent = track.albumTitle;
   els.playerCover.setAttribute("style", albumPalette(track.albumYear));
+  updatePlayerLyrics(track);
 
   if (els.audio.src !== src) {
     els.audio.src = src;
@@ -281,6 +295,29 @@ function playTrack(trackId) {
   els.audio.play().catch(() => {
     els.playerMeta.textContent = "Lecture indisponible pour le moment";
   });
+}
+
+function updatePlayerLyrics(track) {
+  const lyrics = Array.isArray(track.lyrics)
+    ? track.lyrics.map((line) => String(line).trim()).filter(Boolean)
+    : [];
+  const hasLyrics = lyrics.length > 0 && !lyrics.every((line) => /en cours de transcription/i.test(line));
+
+  if (!hasLyrics) {
+    els.playerLyrics.hidden = true;
+    els.playerLyricsToggle.hidden = true;
+    els.playerLyricsTitle.textContent = "";
+    els.playerLyricsContent.innerHTML = "";
+    return;
+  }
+
+  els.playerLyricsTitle.textContent = track.title;
+  els.playerLyricsContent.innerHTML = lyrics
+    .map((line) => `<p>${escapeHtml(line)}</p>`)
+    .join("");
+  els.playerLyricsToggle.hidden = false;
+  els.playerLyrics.hidden = false;
+  els.playerLyricsContent.scrollTop = 0;
 }
 
 function renderError() {
