@@ -196,7 +196,6 @@ function renderAlbums() {
         <span>Archives</span>
         <strong>${escapeHtml(album.year)}</strong>
       </div>
-      <h3>${escapeHtml(album.title)}</h3>
       <p>${album.tracks.length ? `${album.tracks.length} son${album.tracks.length > 1 ? "s" : ""}` : "Archives"}</p>
     </a>
   `).join("");
