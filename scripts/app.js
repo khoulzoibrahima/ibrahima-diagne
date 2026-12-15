@@ -2,7 +2,8 @@ const state = {
   albums: [],
   s3BaseUrl: "",
   tracks: [],
-  currentTrackId: null
+  currentTrackId: null,
+  playbackMode: "sequence"
 };
 
 const DATA_VERSION = "20261214-r2-archives";
@@ -24,6 +25,7 @@ const els = {
   playerLyricsContent: document.querySelector("#playerLyricsContent"),
   playerLyricsToggle: document.querySelector("#playerLyricsToggle"),
   playerLyricsClose: document.querySelector("#playerLyricsClose"),
+  playerMode: document.querySelector("#playerMode"),
   playerToggle: document.querySelector("#playerToggle")
 };
 
@@ -128,6 +130,18 @@ function setupEvents() {
     els.playerLyrics.hidden = true;
   });
 
+  els.playerMode.addEventListener("click", () => {
+    state.playbackMode = state.playbackMode === "sequence" ? "repeat-one" : "sequence";
+    els.audio.loop = state.playbackMode === "repeat-one";
+    els.playerMode.textContent = state.playbackMode === "repeat-one" ? "Répéter 1" : "Suite";
+    els.playerMode.setAttribute(
+      "aria-label",
+      state.playbackMode === "repeat-one"
+        ? "Mode de lecture : répéter ce morceau"
+        : "Mode de lecture : titres suivants"
+    );
+  });
+
   els.audio.addEventListener("play", () => {
     els.playerToggle.textContent = "❚❚";
   });
@@ -138,6 +152,7 @@ function setupEvents() {
 
   els.audio.addEventListener("ended", () => {
     els.playerToggle.textContent = "▶";
+    if (state.playbackMode === "sequence") playNextTrack();
   });
 
   els.searchInput.addEventListener("input", () => {
@@ -291,10 +306,23 @@ function playTrack(trackId) {
   if (els.audio.src !== src) {
     els.audio.src = src;
   }
+  els.audio.loop = state.playbackMode === "repeat-one";
 
   els.audio.play().catch(() => {
     els.playerMeta.textContent = "Lecture indisponible pour le moment";
   });
+}
+
+function playNextTrack() {
+  const current = state.tracks.find((track) => track.id === state.currentTrackId);
+  if (!current) return;
+
+  const albumTracks = state.tracks.filter((track) => track.albumId === current.albumId);
+  const currentIndex = albumTracks.findIndex((track) => track.id === current.id);
+  if (currentIndex < 0 || !albumTracks.length) return;
+
+  const nextTrack = albumTracks[(currentIndex + 1) % albumTracks.length];
+  playTrack(nextTrack.id);
 }
 
 function updatePlayerLyrics(track) {
