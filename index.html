@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sen:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260606-player">
+  <link rel="stylesheet" href="styles.css?v=20261215-premium">
 </head>
 
 <body>
@@ -40,24 +40,31 @@
         </a>
         <nav class="main-nav">
           <a href="#accueil">Accueil</a>
-          <a href="#albums">Ma musique</a>
+          <a href="#albums">Albums</a>
+          <a href="#titres">Titres</a>
+          <a href="#biographie">Biographie</a>
           <a href="#mediatheque">Médiathèque</a>
-          <a href="#direct">Live + Direct</a>
           <a href="#rechercher">Rechercher</a>
         </nav>
-        <p class="nav-footer">Archives thiantacones<br>Albums, thiants et Magals</p>
+        <p class="nav-footer">153 archives audio<br>1999 — 2017</p>
       </aside>
 
       <main class="content">
-        <header id="accueil" class="brand-area">
-          <div class="brand-logo">ID</div>
-          <p class="page-kicker">Archives en streaming</p>
-          <h1>Ibrahima Diagne Werekane Serigne Bethio Thioune - Archives</h1>
+        <div id="homeView">
+        <header id="accueil" class="hero-archive">
+          <img src="assets/images/serigne-bethio-thioune.jpg" alt="Serigne Béthio Thioune" width="700" height="466">
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <p class="page-kicker">Archives musicales · 1999 — 2017</p>
+            <h1>Ibrahima Diagne</h1>
+            <p class="hero-subtitle">Wérékane Serigne Béthio Thioune</p>
+            <a class="hero-action" href="#albums">Découvrir les albums</a>
+          </div>
         </header>
 
         <section class="section">
           <div class="section-title">
-            <h2>C'est en vedette 🔥</h2>
+            <h2>En écoute</h2>
           </div>
           <div id="featuredRail" class="horizontal" aria-live="polite"></div>
         </section>
@@ -66,109 +73,16 @@
           <div class="section-title with-link">
             <div>
               <h2>Albums</h2>
-              <p>Classés par année</p>
+              <p>17 albums classés par année</p>
             </div>
-            <a href="album.html?id=ibrahima-diagne-2000">Voir album 2000</a>
           </div>
           <div id="albumRail" class="album-grid-player" aria-live="polite"></div>
         </section>
 
-        <div class="home-grid">
-          <section id="mediatheque" class="section">
-            <div class="section-title">
-              <h2>Médiathèque</h2>
-            </div>
-            <div class="media-grid">
-              <a class="media-link" href="https://www.youtube.com/results?search_query=Ibrahima+Diagne+Thiantacone"
-                target="_blank" rel="noreferrer">YouTube</a>
-              <a class="media-link" href="https://www.facebook.com/search/top?q=Ibrahima%20Diagne%20Thiantacone"
-                target="_blank" rel="noreferrer">Facebook</a>
-              <a class="media-link" href="https://www.tiktok.com/search?q=Ibrahima%20Diagne%20Thiantacone"
-                target="_blank" rel="noreferrer">TikTok</a>
-            </div>
-          </section>
-
-          <section id="direct" class="section">
-            <div class="section-title">
-              <h2>Live + Direct</h2>
-            </div>
-            <div class="event-grid">
-              <article class="event-card">
-                <h3><span class="live-dot"></span>Touba</h3>
-                <p>Grande Mosquée</p>
-              </article>
-              <article class="event-card">
-                <h3><span class="live-dot"></span>Massalikoul</h3>
-                <p>Dakar</p>
-              </article>
-              <article class="event-card">
-                <h3>Médinatoul Salam</h3>
-                <p>Thiants et directs</p>
-              </article>
-              <article class="event-card">
-                <h3>Janatou Makhwa</h3>
-                <p>Programmes</p>
-              </article>
-            </div>
-          </section>
-        </div>
-
-        <section class="section">
+        <section id="titres" class="section">
           <div class="section-title">
-            <h2>Actualités du moment</h2>
-            <p>Repères vivants autour des archives, des chants et des grands rendez-vous.</p>
-          </div>
-          <div class="news-strip">
-            <article class="news-card featured-news">
-              <span>À la une</span>
-              <h3>Archives 1999 et 2000 disponibles</h3>
-              <p>Les premiers sons sont en écoute dans le player. Les albums suivants seront complétés progressivement.</p>
-            </article>
-            <article class="news-card">
-              <span>Paroles</span>
-              <h3>Alhamdoulilahi sant dano war</h3>
-              <p>Les paroles du son sont disponibles dans la page album 2000.</p>
-            </article>
-            <article class="news-card">
-              <span>Médiathèque</span>
-              <h3>Vidéos et réseaux</h3>
-              <p>Les renvois YouTube, Facebook et TikTok regroupent les recherches autour d'Ibrahima Diagne.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-title">
-            <h2>Agenda spirituel</h2>
-          </div>
-          <div class="timeline-list">
-            <article>
-              <span>01</span>
-              <div>
-                <h3>Journée Khassaïdes Touba</h3>
-                <p>Espace dédié aux lectures, programmes et archives autour des khassaïdes.</p>
-              </div>
-            </article>
-            <article>
-              <span>02</span>
-              <div>
-                <h3>Grand Magal</h3>
-                <p>Contenus, sons, lives et sélections spéciales autour des grands moments de Magal.</p>
-              </div>
-            </article>
-            <article>
-              <span>03</span>
-              <div>
-                <h3>Bamba Day USA</h3>
-                <p>Repères pour les contenus de la diaspora et les Keurs Serigne Touba à travers le monde.</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-title">
-            <h2>Sorties tendances 🇸🇳</h2>
+            <h2>À écouter</h2>
+            <p>Une sélection parmi les archives disponibles.</p>
           </div>
           <div id="trackList" class="track-list" aria-live="polite"></div>
         </section>
@@ -185,54 +99,9 @@
           <div id="searchResults" class="track-list compact-list" aria-live="polite"></div>
         </section>
 
-        <section id="espaces" class="section">
-          <div class="section-title">
-            <h2>Espaces</h2>
-          </div>
-          <div class="event-grid large-events">
-            <article class="event-card">
-              <h3>Biographie Focus</h3>
-              <p>Parcours artistique et engagement spirituel.</p>
-            </article>
-            <article class="event-card">
-              <h3>Thiants</h3>
-              <p>Archives et sélections autour des thiants.</p>
-            </article>
-            <article class="event-card">
-              <h3>Magals</h3>
-              <p>Contenus et chants associés aux grands Magals.</p>
-            </article>
-            <article class="event-card">
-              <h3>Keurs Serigne Touba</h3>
-              <p>Journée Khassaïdes Touba, Bamba Day USA et diaspora.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-title">
-            <h2>Communauté</h2>
-            <p>Un espace pensé pour faire vivre les archives avec les auditeurs.</p>
-          </div>
-          <div class="community-panel">
-            <article>
-              <h3>Proposer une archive</h3>
-              <p>Un ancien son, une vidéo, une date ou une information d'album pourra être ajouté après vérification.</p>
-            </article>
-            <article>
-              <h3>Compléter les paroles</h3>
-              <p>Les paroles peuvent être enrichies progressivement pour faciliter la transmission.</p>
-            </article>
-            <article>
-              <h3>Suivre les directs</h3>
-              <p>Les liens officiels des grandes mosquées et événements seront ajoutés dans l'espace Live + Direct.</p>
-            </article>
-          </div>
-        </section>
-
         <section id="biographie" class="section bio-section">
           <div class="section-title">
-            <h2>Biographie Focus</h2>
+            <h2>Biographie</h2>
           </div>
           <div class="bio-panel">
             <p>Ibrahima Diagne est une voix religieuse thiantacone reconnue pour son attachement aux chants de foi,
@@ -241,11 +110,28 @@
             <p>À travers ses albums classés par année, il accompagne les moments de recueillement, de célébration et de
               rassemblement. Ses chants parlent à une communauté qui cherche à conserver les archives, retrouver les
               paroles, écouter les sons anciens et faire vivre cette mémoire auprès des nouvelles générations.</p>
-            <p>Ce site rassemble progressivement ses archives audio, les albums disponibles, les paroles, les espaces
-              dédiés aux thiants, aux Magals, à la médiathèque et aux directs. Il se veut un espace simple, respectueux
-              et vivant autour de son parcours musical et spirituel.</p>
+            <p>Cette collection numérique réunit 153 archives audio enregistrées entre 1999 et 2017 afin de préserver
+              et transmettre son parcours musical et spirituel.</p>
           </div>
         </section>
+
+        <section id="mediatheque" class="section">
+          <div class="section-title">
+            <h2>Médiathèque</h2>
+            <p>Retrouver les archives vidéo et publications associées.</p>
+          </div>
+          <div class="media-grid">
+            <a class="media-link" href="https://www.youtube.com/results?search_query=Ibrahima+Diagne+Thiantacone"
+              target="_blank" rel="noreferrer">YouTube <span>↗</span></a>
+            <a class="media-link" href="https://www.facebook.com/search/top?q=Ibrahima%20Diagne%20Thiantacone"
+              target="_blank" rel="noreferrer">Facebook <span>↗</span></a>
+            <a class="media-link" href="https://www.tiktok.com/search?q=Ibrahima%20Diagne%20Thiantacone"
+              target="_blank" rel="noreferrer">TikTok <span>↗</span></a>
+          </div>
+        </section>
+        </div>
+
+        <section id="albumView" class="album-dynamic-view" hidden aria-live="polite"></section>
 
         <footer class="site-footer">
           <div>
@@ -253,12 +139,12 @@
               <span class="side-mark">ID</span>
               <span>Ibrahima Diagne</span>
             </a>
-            <p>Archives musicales thiantacones, albums classés par année, médiathèque, thiants et Magals.</p>
+            <p>153 archives musicales classées par année, de 1999 à 2017.</p>
           </div>
           <nav class="footer-links" aria-label="Liens du pied de page">
-            <a href="#albums">Ma musique</a>
+            <a href="#albums">Albums</a>
+            <a href="#titres">Titres</a>
             <a href="#mediatheque">Médiathèque</a>
-            <a href="#direct">Live + Direct</a>
             <a href="#biographie">Biographie</a>
           </nav>
           <p class="footer-copy">&copy; 2026 Ibrahima Diagne. Tous droits réservés.</p>
@@ -279,7 +165,7 @@
     </footer>
   </div>
 
-  <script src="scripts/app.js?v=20260606-player"></script>
+  <script src="scripts/app.js?v=20261215-persistent-player"></script>
 </body>
 
 </html>

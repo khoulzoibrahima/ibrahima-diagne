@@ -13,6 +13,8 @@ const els = {
   trackList: document.querySelector("#trackList"),
   searchInput: document.querySelector("#searchInput"),
   searchResults: document.querySelector("#searchResults"),
+  homeView: document.querySelector("#homeView"),
+  albumView: document.querySelector("#albumView"),
   audio: document.querySelector("#globalAudio"),
   playerCover: document.querySelector("#playerCover"),
   playerTitle: document.querySelector("#playerTitle"),
@@ -33,6 +35,7 @@ async function init() {
     renderTracks();
     renderSearchResults("");
     setupEvents();
+    openViewFromUrl(false);
   } catch (error) {
     renderError();
   }
@@ -53,9 +56,49 @@ function flattenTracks(albums) {
 function setupEvents() {
   document.addEventListener("click", (event) => {
     const playButton = event.target.closest("[data-play-track]");
-    if (!playButton) return;
-    event.preventDefault();
-    playTrack(playButton.dataset.playTrack);
+    if (playButton) {
+      event.preventDefault();
+      playTrack(playButton.dataset.playTrack);
+      return;
+    }
+
+    const albumLink = event.target.closest("a[href*='album.html?id='], a[href^='?album=']");
+    if (albumLink) {
+      const url = new URL(albumLink.href, window.location.href);
+      const albumId = url.searchParams.get("id") || url.searchParams.get("album");
+      if (albumId) {
+        event.preventDefault();
+        showAlbum(albumId, true);
+        return;
+      }
+    }
+
+    const homeLink = event.target.closest("[data-show-home]");
+    if (homeLink) {
+      event.preventDefault();
+      showHome(true);
+      return;
+    }
+
+    const homeAnchor = event.target.closest("a[href^='#']");
+    if (homeAnchor && !els.albumView.hidden) {
+      event.preventDefault();
+      const targetId = homeAnchor.getAttribute("href");
+      showHome(true);
+      requestAnimationFrame(() => document.querySelector(targetId)?.scrollIntoView());
+      return;
+    }
+
+    const lyricsButton = event.target.closest("[data-toggle-lyrics]");
+    if (lyricsButton) {
+      const panel = document.querySelector(`#${CSS.escape(lyricsButton.dataset.toggleLyrics)}`);
+      if (panel) {
+        panel.hidden = !panel.hidden;
+        lyricsButton.textContent = panel.hidden ? "Paroles" : "Masquer";
+      }
+      return;
+    }
+
   });
 
   els.playerToggle.addEventListener("click", () => {
@@ -87,6 +130,8 @@ function setupEvents() {
   els.searchInput.addEventListener("input", () => {
     renderSearchResults(els.searchInput.value.trim());
   });
+
+  window.addEventListener("popstate", () => openViewFromUrl(false));
 }
 
 function renderFeatured() {
@@ -96,20 +141,26 @@ function renderFeatured() {
 
 function renderFeaturedCard(track) {
   return `
-    <a class="playlist-card" href="album.html?id=${encodeURIComponent(track.albumId)}">
+    <a class="playlist-card featured-card" href="?album=${encodeURIComponent(track.albumId)}">
       <div class="playlist-cover" style="${albumPalette(track.albumYear)}">
+        <span>Archives</span>
         <strong>${escapeHtml(track.albumYear)}</strong>
       </div>
-      <h3>${escapeHtml(track.title)}</h3>
-      <p>Par Ibrahima Diagne</p>
+      <div class="featured-copy">
+        <p>${escapeHtml(track.albumTitle)}</p>
+        <h3>${escapeHtml(track.title)}</h3>
+        <span>Ibrahima Diagne</span>
+      </div>
+      <button class="featured-play" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">▶</button>
     </a>
   `;
 }
 
 function renderAlbums() {
   els.albumRail.innerHTML = state.albums.map((album) => `
-    <a class="playlist-card" href="album.html?id=${encodeURIComponent(album.id)}">
+    <a class="playlist-card" href="?album=${encodeURIComponent(album.id)}">
       <div class="playlist-cover" style="${albumPalette(album.year)}">
+        <span>Archives</span>
         <strong>${escapeHtml(album.year)}</strong>
       </div>
       <h3>${escapeHtml(album.title)}</h3>
@@ -139,7 +190,7 @@ function renderSearchResults(query) {
 
 function renderTrackRow(track) {
   return `
-    <a class="track-row" href="album.html?id=${encodeURIComponent(track.albumId)}">
+    <a class="track-row" href="?album=${encodeURIComponent(track.albumId)}">
       <span class="track-thumb" style="${albumPalette(track.albumYear)}"></span>
       <span class="track-title">
         <h3>${escapeHtml(track.title)}</h3>
@@ -148,6 +199,69 @@ function renderTrackRow(track) {
       <button class="play-mini" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">▶</button>
     </a>
   `;
+}
+
+function showAlbum(albumId, updateHistory) {
+  const album = state.albums.find((item) => item.id === albumId);
+  if (!album) return;
+
+  els.albumView.innerHTML = `
+    <header class="dynamic-album-header">
+      <button class="back-button" data-show-home type="button">← Retour aux albums</button>
+      <div class="dynamic-album-heading">
+        <span class="dynamic-album-cover" style="${albumPalette(album.year)}">${escapeHtml(album.year)}</span>
+        <div>
+          <p class="page-kicker">Album · ${album.tracks.length} titre${album.tracks.length > 1 ? "s" : ""}</p>
+          <h1>${escapeHtml(album.title)}</h1>
+          <p>${escapeHtml(album.description || "Archives musicales d’Ibrahima Diagne.")}</p>
+        </div>
+      </div>
+    </header>
+    <div class="dynamic-track-list">
+      ${album.tracks.map((track, index) => renderAlbumTrack(track, album, index)).join("")}
+    </div>
+  `;
+  els.homeView.hidden = true;
+  els.albumView.hidden = false;
+  document.title = `${album.title} | Ibrahima Diagne`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (updateHistory) {
+    history.pushState({ albumId }, "", `?album=${encodeURIComponent(albumId)}`);
+  }
+}
+
+function renderAlbumTrack(track, album, index) {
+  const lyrics = Array.isArray(track.lyrics) ? track.lyrics.filter(Boolean) : [];
+  const hasLyrics = lyrics.length && !lyrics.every((line) => /en cours/i.test(line));
+  const lyricsId = `lyrics-${album.id}-${index}`;
+
+  return `
+    <article class="dynamic-track-row">
+      <span class="track-number">${String(index + 1).padStart(2, "0")}</span>
+      <span class="track-title">
+        <h3>${escapeHtml(track.title)}</h3>
+        <p>${escapeHtml(album.title)}</p>
+      </span>
+      ${hasLyrics ? `<button class="text-action" data-toggle-lyrics="${lyricsId}" type="button">Paroles</button>` : ""}
+      <button class="play-mini" data-play-track="${escapeHtml(track.id)}" type="button" aria-label="Écouter ${escapeHtml(track.title)}">▶</button>
+      ${hasLyrics ? `<div id="${lyricsId}" class="inline-lyrics" hidden>${lyrics.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}</div>` : ""}
+    </article>
+  `;
+}
+
+function showHome(updateHistory) {
+  els.albumView.hidden = true;
+  els.homeView.hidden = false;
+  document.title = "Ibrahima Diagne Werekane Serigne Bethio Thioune | Archives";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (updateHistory) history.pushState({}, "", window.location.pathname);
+}
+
+function openViewFromUrl(updateHistory) {
+  const albumId = new URLSearchParams(window.location.search).get("album");
+  if (albumId) showAlbum(albumId, updateHistory);
+  else showHome(updateHistory);
 }
 
 function playTrack(trackId) {
@@ -182,12 +296,12 @@ function renderEmptyState(message) {
 
 function albumPalette(year) {
   const palettes = [
-    ["#d8ad44", "#3b2607"],
-    ["#191c1c", "#d8ad44"],
-    ["#0d4d61", "#191c1c"],
-    ["#86203a", "#2c1017"],
-    ["#7c6b44", "#191c1c"],
-    ["#a41432", "#191c1c"]
+    ["#c89b2c", "#171817"],
+    ["#202322", "#f4f1e8"],
+    ["#174d5b", "#f4f1e8"],
+    ["#8e1732", "#f4f1e8"],
+    ["#4d5364", "#f4f1e8"],
+    ["#b3263f", "#f4f1e8"]
   ];
   const [a, b] = palettes[Number(year) % palettes.length];
   return `--a:${a};--b:${b};`;
